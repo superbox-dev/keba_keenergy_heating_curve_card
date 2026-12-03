@@ -124,8 +124,8 @@ jobs:
   security:
     name: Audit packages
     runs-on: ubuntu-latest
-    # The push of the branch already audits the tagged commit, a finding does not fail the release.
-    if: github.ref_type != 'tag'
+    # New findings come without a change of the code, so only the nightly run fails because of them. Pushes,
+    # pull requests and releases show them in the log of the step.
     steps:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -134,13 +134,14 @@ jobs:
       - name: Set up project
         uses: ./.github/actions/setup-project
       - name: Audit npm packages
+        continue-on-error: ${{ github.event_name != 'schedule' }}
         run: npm audit --omit=dev --audit-level=high
 
   hacs-validation:
     name: HACS validation
     runs-on: ubuntu-latest
     # HACS checks the repository on GitHub and the asset of the latest release, not a build of this run.
-    # It runs nightly like the audit, a new release is checked in the next night.
+    # It runs nightly, a new release is checked in the next night.
     if: github.event_name == 'schedule'
     steps:
       - name: Run HACS validation
