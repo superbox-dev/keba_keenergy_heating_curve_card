@@ -28,7 +28,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "esbuild": "0.28.2",
     "eslint": "10.17.0",
-    "globals": "17.15.0",
+    "globals": "17.15.1",
     "home-assistant-js-websocket": "9.10.0",
     "typescript": "7.0.2",
     "vitest": "5.1.2"
